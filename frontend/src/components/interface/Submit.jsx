@@ -5,7 +5,6 @@ const SubmitButton = () => {
   const edges = useStore((state) => state.edges);
 
   const handleSubmit = async () => {
-    console.log("Submit clicked!");
     try {
       const response = await fetch("http://127.0.0.1:8000/pipelines/parse", {
         method: "POST",
@@ -15,10 +14,7 @@ const SubmitButton = () => {
         body: JSON.stringify({ nodes, edges }),
       });
 
-      console.log("Response status:", response.status);
-
       const data = await response.json();
-      console.log("Data received:", data);
 
       alert(
         `num_nodes: ${data.num_nodes}\n` +
